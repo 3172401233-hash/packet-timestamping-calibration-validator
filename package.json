@@ -1,0 +1,32 @@
+{
+  "name": "so-timestamping-validator",
+  "version": "0.1.0",
+  "description": "Offline validator for SO_TIMESTAMPING events, PHC calibration, reload segments and ingress/egress monotonicity",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "so-ts-check": "bin/so-ts-check.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "gen:sample": "node examples/build-sample.mjs",
+    "check": "node --check src/index.js && node --check bin/so-ts-check.js && node --check examples/build-sample.mjs"
+  },
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "keywords": [
+    "so_timestamping",
+    "phc",
+    "ptp",
+    "timestamp",
+    "calibration",
+    "monotonicity",
+    "nodejs"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,672 @@
+{
+  "schemaVersion": 1,
+  "description": "合成 SO_TIMESTAMPING 事件样本：交换机硬件时间戳与 PHC 存在固定偏移，reload-drv-1 后 NIC 切换时间源；包含乱序、时钟跳变、重复时间戳、队列逆序与丢包。",
+  "options": {
+    "toleranceNs": "2000000",
+    "jumpThresholdNs": "20000000",
+    "maxIntervalNs": "60000000000",
+    "orderToleranceNs": "0",
+    "minCalibrationSamples": 3,
+    "switchOffsetToleranceNs": "1000000",
+    "residualWarnNs": "1000000"
+  },
+  "queues": [
+    {
+      "id": 0,
+      "name": "rxq-0"
+    },
+    {
+      "id": 1,
+      "name": "rxq-1"
+    },
+    {
+      "id": 2,
+      "name": "rxq-2"
+    }
+  ],
+  "reloads": [
+    {
+      "id": "reload-drv-1",
+      "type": "driver-reload",
+      "atSw": "1765000010000000000",
+      "atPhc": "1765000009949980000",
+      "phcJumpNs": "-199980000",
+      "fromSource": "ptp-switch-phc",
+      "toSource": "free-running-phc"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal-a-triple-1",
+      "ref": "1765000000500000000",
+      "phc": "1765000000449999000",
+      "switchTs": "1765000000437655000"
+    },
+    {
+      "id": "cal-a-triple-2",
+      "ref": "1765000001500000000",
+      "phc": "1765000001449997000",
+      "switchTs": "1765000001437655000"
+    },
+    {
+      "id": "cal-a-triple-3",
+      "ref": "1765000002500000000",
+      "phc": "1765000002449995000",
+      "switchTs": "1765000002437655000"
+    },
+    {
+      "id": "cal-a-triple-4",
+      "ref": "1765000003500000000",
+      "phc": "1765000003449993000",
+      "switchTs": "1765000003437655000"
+    },
+    {
+      "id": "cal-a-triple-5",
+      "ref": "1765000004500000000",
+      "phc": "1765000004449991000",
+      "switchTs": "1765000004437655000"
+    },
+    {
+      "id": "cal-a-triple-6",
+      "ref": "1765000005500000000",
+      "phc": "1765000005449989000",
+      "switchTs": "1765000005437655000"
+    },
+    {
+      "id": "cal-a-switch-only-1",
+      "segment": "seg-0",
+      "phc": "1765000006949986000",
+      "switchTs": "1765000006937655000"
+    },
+    {
+      "id": "cal-a-switch-only-2",
+      "segment": "seg-0",
+      "phc": "1765000007949984000",
+      "switchTs": "1765000007937655000"
+    },
+    {
+      "id": "cal-b-triple-1",
+      "ref": "1765000010600000000",
+      "phc": "1765000010350000900",
+      "switchTs": "1765000010537655000"
+    },
+    {
+      "id": "cal-b-triple-2",
+      "ref": "1765000011600000000",
+      "phc": "1765000011350002400",
+      "switchTs": "1765000011537655000"
+    },
+    {
+      "id": "cal-b-triple-3",
+      "ref": "1765000012600000000",
+      "phc": "1765000012350003900",
+      "switchTs": "1765000012537655000"
+    },
+    {
+      "id": "cal-b-triple-4",
+      "ref": "1765000013600000000",
+      "phc": "1765000013350005400",
+      "switchTs": "1765000013537655000"
+    },
+    {
+      "id": "cal-b-triple-5",
+      "ref": "1765000014600000000",
+      "phc": "1765000014350006900",
+      "switchTs": "1765000014537655000"
+    },
+    {
+      "id": "cal-b-triple-6",
+      "ref": "1765000015600000000",
+      "phc": "1765000015350008400",
+      "switchTs": "1765000015537655000"
+    }
+  ],
+  "losses": [
+    {
+      "id": "loss-queue-overflow",
+      "packetId": "p-10-lost",
+      "seq": 10,
+      "queue": 1,
+      "atSw": "1765000009600100000",
+      "reason": "nic-rx-queue-overflow"
+    },
+    {
+      "id": "loss-orphan",
+      "packetId": "p-ghost-unknown",
+      "seq": 99,
+      "queue": 0,
+      "atSw": "1765000019900000000",
+      "reason": "correlation-key-missing"
+    }
+  ],
+  "events": [
+    {
+      "id": "p-06-normal-in",
+      "packetId": "p-06-normal",
+      "seq": 6,
+      "queue": 0,
+      "direction": "ingress",
+      "sw": "1765000004400030000",
+      "hw": "1765000004349991200",
+      "switchTs": "1765000004337655000",
+      "length": 286
+    },
+    {
+      "id": "p-23-inv-a-in",
+      "packetId": "p-23-inv-a",
+      "seq": 23,
+      "queue": 2,
+      "direction": "ingress",
+      "sw": "1765000020000030000",
+      "hw": "1765000019750015000",
+      "switchTs": "1765000019937655000",
+      "length": 941
+    },
+    {
+      "id": "p-14-normal-eg",
+      "packetId": "p-14-normal",
+      "seq": 14,
+      "queue": 0,
+      "direction": "egress",
+      "sw": "1765000012000085000",
+      "hw": "1765000011750113000",
+      "switchTs": "1765000011937765000",
+      "length": 582
+    },
+    {
+      "id": "p-23-inv-a-eg",
+      "packetId": "p-23-inv-a",
+      "seq": 23,
+      "queue": 2,
+      "direction": "egress",
+      "sw": "1765000020000975000",
+      "hw": "1765000019751015002",
+      "switchTs": "1765000019938655000",
+      "length": 941
+    },
+    {
+      "id": "p-16-normal-in",
+      "packetId": "p-16-normal",
+      "seq": 16,
+      "queue": 1,
+      "direction": "ingress",
+      "sw": "1765000013500030000",
+      "hw": "1765000013250005250",
+      "switchTs": "1765000013437655000",
+      "length": 669
+    },
+    {
+      "id": "p-12-normal-in",
+      "packetId": "p-12-normal",
+      "seq": 12,
+      "queue": 0,
+      "direction": "ingress",
+      "sw": "1765000010800030000",
+      "hw": "1765000010550001200",
+      "switchTs": "1765000010737655000",
+      "length": 508
+    },
+    {
+      "id": "p-01-normal-eg",
+      "packetId": "p-01-normal",
+      "seq": 1,
+      "queue": 0,
+      "direction": "egress",
+      "sw": "1765000000200095000",
+      "hw": "1765000000150119600",
+      "switchTs": "1765000000137775000",
+      "length": 101
+    },
+    {
+      "id": "p-09-dup-record-eg",
+      "packetId": "p-09-dup-record",
+      "seq": 9,
+      "queue": 0,
+      "direction": "egress",
+      "sw": "1765000009100155000",
+      "hw": "1765000009050161800",
+      "switchTs": "1765000009037835000",
+      "length": 397
+    },
+    {
+      "id": "p-06-normal-eg",
+      "packetId": "p-06-normal",
+      "seq": 6,
+      "queue": 0,
+      "direction": "egress",
+      "sw": "1765000004400275000",
+      "hw": "1765000004350291199",
+      "switchTs": "1765000004337955000",
+      "length": 286
+    },
+    {
+      "id": "p-19-normal-eg",
+      "packetId": "p-19-normal",
+      "seq": 19,
+      "queue": 1,
+      "direction": "egress",
+      "sw": "1765000015800135000",
+      "hw": "1765000015550168700",
+      "switchTs": "1765000015737815000",
+      "length": 780
+    },
+    {
+      "id": "p-03-normal-in",
+      "packetId": "p-03-normal",
+      "seq": 3,
+      "queue": 1,
+      "direction": "ingress",
+      "sw": "1765000001100030000",
+      "hw": "1765000001049997800",
+      "switchTs": "1765000001037655000",
+      "length": 188
+    },
+    {
+      "id": "p-17-normal-eg",
+      "packetId": "p-17-normal",
+      "seq": 17,
+      "queue": 0,
+      "direction": "egress",
+      "sw": "1765000014200175000",
+      "hw": "1765000013950206300",
+      "switchTs": "1765000014137855000",
+      "length": 693
+    },
+    {
+      "id": "p-24-inv-b-eg",
+      "packetId": "p-24-inv-b",
+      "seq": 24,
+      "queue": 2,
+      "direction": "egress",
+      "sw": "1765000020000775000",
+      "hw": "1765000019750815001",
+      "switchTs": "1765000019938455000",
+      "length": 978
+    },
+    {
+      "id": "p-02-normal-in",
+      "packetId": "p-02-normal",
+      "seq": 2,
+      "queue": 0,
+      "direction": "ingress",
+      "sw": "1765000000500030000",
+      "hw": "1765000000449999000",
+      "switchTs": "1765000000437655000",
+      "length": 138
+    },
+    {
+      "id": "p-03-normal-eg",
+      "packetId": "p-03-normal",
+      "seq": 3,
+      "queue": 1,
+      "direction": "egress",
+      "sw": "1765000001100065000",
+      "hw": "1765000001050087800",
+      "switchTs": "1765000001037745000",
+      "length": 188
+    },
+    {
+      "id": "p-21-dup-a-in",
+      "packetId": "p-21-dup-a",
+      "seq": 21,
+      "queue": 0,
+      "direction": "ingress",
+      "sw": "1765000018000030000",
+      "hw": "1765000017750012000",
+      "switchTs": "1765000017937655000",
+      "length": 841
+    },
+    {
+      "id": "p-20-bad-jump-eg",
+      "packetId": "p-20-bad-jump",
+      "seq": 20,
+      "queue": 1,
+      "direction": "egress",
+      "sw": "1765000016500175000",
+      "hw": "1765000016215209750",
+      "switchTs": "1765000016437855000",
+      "length": 817
+    },
+    {
+      "id": "p-15-normal-eg",
+      "packetId": "p-15-normal",
+      "seq": 15,
+      "queue": 0,
+      "direction": "egress",
+      "sw": "1765000012800355000",
+      "hw": "1765000012550384201",
+      "switchTs": "1765000012738035000",
+      "length": 619
+    },
+    {
+      "id": "p-04-normal-eg",
+      "packetId": "p-04-normal",
+      "seq": 4,
+      "queue": 0,
+      "direction": "egress",
+      "sw": "1765000002000485000",
+      "hw": "1765000001950505999",
+      "switchTs": "1765000001938165000",
+      "length": 212
+    },
+    {
+      "id": "p-04-normal-in",
+      "packetId": "p-04-normal",
+      "seq": 4,
+      "queue": 0,
+      "direction": "ingress",
+      "sw": "1765000002000030000",
+      "hw": "1765000001949996000",
+      "switchTs": "1765000001937655000",
+      "length": 212
+    },
+    {
+      "id": "p-09-dup-record-in",
+      "packetId": "p-09-dup-record",
+      "seq": 9,
+      "queue": 0,
+      "direction": "ingress",
+      "sw": "1765000009100030000",
+      "hw": "1765000009049981800",
+      "switchTs": "1765000009037655000",
+      "length": 397
+    },
+    {
+      "id": "p-05-normal-eg",
+      "packetId": "p-05-normal",
+      "seq": 5,
+      "queue": 1,
+      "direction": "egress",
+      "sw": "1765000003200125000",
+      "hw": "1765000003150143600",
+      "switchTs": "1765000003137805000",
+      "length": 262
+    },
+    {
+      "id": "p-13-normal-eg",
+      "packetId": "p-13-normal",
+      "seq": 13,
+      "queue": 1,
+      "direction": "egress",
+      "sw": "1765000011200235000",
+      "hw": "1765000010950261800",
+      "switchTs": "1765000011137915000",
+      "length": 558
+    },
+    {
+      "id": "p-20-bad-jump-in",
+      "packetId": "p-20-bad-jump",
+      "seq": 20,
+      "queue": 1,
+      "direction": "ingress",
+      "sw": "1765000016500030000",
+      "hw": "1765000016250009750",
+      "switchTs": "1765000016437655000",
+      "length": 817
+    },
+    {
+      "id": "p-10-lost-in",
+      "packetId": "p-10-lost",
+      "seq": 10,
+      "queue": 1,
+      "direction": "ingress",
+      "sw": "1765000009600030000",
+      "hw": "1765000009549980800",
+      "switchTs": "1765000009537655000",
+      "length": 447
+    },
+    {
+      "id": "p-12-normal-eg",
+      "packetId": "p-12-normal",
+      "seq": 12,
+      "queue": 0,
+      "direction": "egress",
+      "sw": "1765000010800105000",
+      "hw": "1765000010550131200",
+      "switchTs": "1765000010737785000",
+      "length": 508
+    },
+    {
+      "id": "p-02-normal-eg",
+      "packetId": "p-02-normal",
+      "seq": 2,
+      "queue": 0,
+      "direction": "egress",
+      "sw": "1765000000500215000",
+      "hw": "1765000000450239000",
+      "switchTs": "1765000000437895000",
+      "length": 138
+    },
+    {
+      "id": "p-22-dup-b-eg",
+      "packetId": "p-22-dup-b",
+      "seq": 22,
+      "queue": 0,
+      "direction": "egress",
+      "sw": "1765000018000125000",
+      "hw": "1765000017750162000",
+      "switchTs": "1765000017937805000",
+      "length": 878
+    },
+    {
+      "id": "p-05-normal-in",
+      "packetId": "p-05-normal",
+      "seq": 5,
+      "queue": 1,
+      "direction": "ingress",
+      "sw": "1765000003200030000",
+      "hw": "1765000003149993600",
+      "switchTs": "1765000003137655000",
+      "length": 262
+    },
+    {
+      "id": "p-11-cross-reload-eg",
+      "packetId": "p-11-cross-reload",
+      "seq": 11,
+      "queue": 1,
+      "direction": "egress",
+      "sw": "1765000010009975000",
+      "hw": "1765000009760000015",
+      "switchTs": "1765000009947655000",
+      "length": 484
+    },
+    {
+      "id": "p-19-normal-in",
+      "packetId": "p-19-normal",
+      "seq": 19,
+      "queue": 1,
+      "direction": "ingress",
+      "sw": "1765000015800030000",
+      "hw": "1765000015550008700",
+      "switchTs": "1765000015737655000",
+      "length": 780
+    },
+    {
+      "id": "p-22-dup-b-in",
+      "packetId": "p-22-dup-b",
+      "seq": 22,
+      "queue": 0,
+      "direction": "ingress",
+      "sw": "1765000018000030000",
+      "hw": "1765000017750012000",
+      "switchTs": "1765000017937655000",
+      "length": 878
+    },
+    {
+      "id": "p-21-dup-a-eg",
+      "packetId": "p-21-dup-a",
+      "seq": 21,
+      "queue": 0,
+      "direction": "egress",
+      "sw": "1765000018000125000",
+      "hw": "1765000017750162000",
+      "switchTs": "1765000017937805000",
+      "length": 841
+    },
+    {
+      "id": "p-08-normal-eg",
+      "packetId": "p-08-normal",
+      "seq": 8,
+      "queue": 1,
+      "direction": "egress",
+      "sw": "1765000008200395000",
+      "hw": "1765000008150403599",
+      "switchTs": "1765000008138075000",
+      "length": 373
+    },
+    {
+      "id": "p-13-normal-in",
+      "packetId": "p-13-normal",
+      "seq": 13,
+      "queue": 1,
+      "direction": "ingress",
+      "sw": "1765000011200030000",
+      "hw": "1765000010950001800",
+      "switchTs": "1765000011137655000",
+      "length": 558
+    },
+    {
+      "id": "p-08-normal-in",
+      "packetId": "p-08-normal",
+      "seq": 8,
+      "queue": 1,
+      "direction": "ingress",
+      "sw": "1765000008200030000",
+      "hw": "1765000008149983600",
+      "switchTs": "1765000008137655000",
+      "length": 373
+    },
+    {
+      "id": "p-18-normal-in",
+      "packetId": "p-18-normal",
+      "seq": 18,
+      "queue": 0,
+      "direction": "ingress",
+      "sw": "1765000015000030000",
+      "hw": "1765000014750007500",
+      "switchTs": "1765000014937655000",
+      "length": 730
+    },
+    {
+      "id": "p-15-normal-in",
+      "packetId": "p-15-normal",
+      "seq": 15,
+      "queue": 0,
+      "direction": "ingress",
+      "sw": "1765000012800030000",
+      "hw": "1765000012550004200",
+      "switchTs": "1765000012737655000",
+      "length": 619
+    },
+    {
+      "id": "p-16-normal-eg",
+      "packetId": "p-16-normal",
+      "seq": 16,
+      "queue": 1,
+      "direction": "egress",
+      "sw": "1765000013500070000",
+      "hw": "1765000013250100250",
+      "switchTs": "1765000013437750000",
+      "length": 669
+    },
+    {
+      "id": "p-24-inv-b-in",
+      "packetId": "p-24-inv-b",
+      "seq": 24,
+      "queue": 2,
+      "direction": "ingress",
+      "sw": "1765000020000230000",
+      "hw": "1765000019750215000",
+      "switchTs": "1765000019937855000",
+      "length": 978
+    },
+    {
+      "id": "p-14-normal-in",
+      "packetId": "p-14-normal",
+      "seq": 14,
+      "queue": 0,
+      "direction": "ingress",
+      "sw": "1765000012000030000",
+      "hw": "1765000011750003000",
+      "switchTs": "1765000011937655000",
+      "length": 582
+    },
+    {
+      "id": "p-09-dup-record-in-dup",
+      "packetId": "p-09-dup-record",
+      "seq": 9,
+      "queue": 0,
+      "direction": "ingress",
+      "sw": "1765000009100030000",
+      "hw": "1765000009049981800",
+      "switchTs": "1765000009037655000",
+      "length": 397
+    },
+    {
+      "id": "p-11-cross-reload-in",
+      "packetId": "p-11-cross-reload",
+      "seq": 11,
+      "queue": 1,
+      "direction": "ingress",
+      "sw": "1765000009990030000",
+      "hw": "1765000009939980020",
+      "switchTs": "1765000009927655000",
+      "length": 484
+    },
+    {
+      "id": "p-07-normal-in",
+      "packetId": "p-07-normal",
+      "seq": 7,
+      "queue": 0,
+      "direction": "ingress",
+      "sw": "1765000006000030000",
+      "hw": "1765000005949988000",
+      "switchTs": "1765000005937655000",
+      "length": 323
+    },
+    {
+      "id": "p-07-normal-eg",
+      "packetId": "p-07-normal",
+      "seq": 7,
+      "queue": 0,
+      "direction": "egress",
+      "sw": "1765000006000045000",
+      "hw": "1765000005950058000",
+      "switchTs": "1765000005937725000",
+      "length": 323
+    },
+    {
+      "id": "p-17-normal-in",
+      "packetId": "p-17-normal",
+      "seq": 17,
+      "queue": 0,
+      "direction": "ingress",
+      "sw": "1765000014200030000",
+      "hw": "1765000013950006300",
+      "switchTs": "1765000014137655000",
+      "length": 693
+    },
+    {
+      "id": "p-01-normal-in",
+      "packetId": "p-01-normal",
+      "seq": 1,
+      "queue": 0,
+      "direction": "ingress",
+      "sw": "1765000000200030000",
+      "hw": "1765000000149999600",
+      "switchTs": "1765000000137655000",
+      "length": 101
+    },
+    {
+      "id": "p-18-normal-eg",
+      "packetId": "p-18-normal",
+      "seq": 18,
+      "queue": 0,
+      "direction": "egress",
+      "sw": "1765000015000445000",
+      "hw": "1765000014750477501",
+      "switchTs": "1765000014938125000",
+      "length": 730
+    }
+  ]
+}
